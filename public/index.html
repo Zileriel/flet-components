@@ -68,6 +68,9 @@
         font: inherit;
         color: inherit;
       }
+      [hidden] {
+        display: none !important;
+      }
       .mut {
         color: var(--mut);
       }
@@ -102,6 +105,15 @@
       }
       .btn:hover {
         border-color: var(--mut);
+      }
+      .btn.del {
+        background: #d93025;
+        border-color: #d93025;
+        color: #fff;
+      }
+      .btn.del:hover {
+        background: #b3261e;
+        border-color: #b3261e;
       }
       .btn.pri,
       .btn.on {
@@ -179,7 +191,6 @@
         color: var(--f-on);
         font-family: Roboto, system-ui, sans-serif;
         min-height: 140px;
-        overflow: auto;
       }
       .card .pv {
         height: 170px;
@@ -232,6 +243,14 @@
         margin: 0 20px;
         border: 1px solid var(--bd);
         border-radius: 10px;
+        max-height: 50vh;
+      }
+      .pv {
+        overflow: hidden;
+      }
+      .fw {
+        flex: none;
+        width: max-content;
       }
       .bar {
         display: flex;
@@ -290,6 +309,11 @@
       .fld {
         display: grid;
         gap: 4px;
+      }
+      .fld input[type="checkbox"] {
+        justify-self: start;
+        width: auto;
+        margin: 0;
       }
       textarea.i {
         font:
@@ -1138,7 +1162,7 @@
         if (p.visible === false) s.display = "none";
         if (p.disabled) s.opacity = 0.5;
       }
-      const E = (t, c) => el(t, "f " + c);
+      const E = (t, c, x) => el(t, "f " + c, x);
       const ic = (n, c, z) => {
         const s = E("span", "mi", nm(n).toLowerCase());
         if (c != null) s.style.color = col(c);
@@ -1347,26 +1371,51 @@
         }
         return cache.get(k);
       };
+      function fit(box) {
+        const w = box.querySelector(":scope > .fw");
+        if (!w) return;
+        const cs = getComputedStyle(box),
+          aw =
+            box.clientWidth -
+            parseFloat(cs.paddingLeft) -
+            parseFloat(cs.paddingRight),
+          ah =
+            box.clientHeight -
+            parseFloat(cs.paddingTop) -
+            parseFloat(cs.paddingBottom);
+        w.style.zoom = 1;
+        const cw = w.offsetWidth,
+          ch = w.offsetHeight;
+        if (!cw || !ch || aw <= 0 || ah <= 0) return;
+        const z = Math.min(1, aw / cw, ah / ch);
+        w.style.zoom = z < 1 ? z : 1;
+      }
+      const fro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
       function show(box, c, vals) {
         const b = comp(c);
         box.replaceChildren();
+        const done = (n) => {
+          const w = el("div", "fw");
+          w.append(n);
+          box.append(w);
+          fit(box);
+          fro.observe(box);
+        };
         if (b.err)
-          return box.append(
-            el("span", "mut sm", "Preview unavailable: " + b.err),
-          );
+          return done(el("span", "mut sm", "Preview unavailable: " + b.err));
         try {
           const r = b.run(vals || {});
           if (r == null)
-            return box.append(
+            return done(
               el(
                 "span",
                 "mut sm",
                 "Nothing to render — return a control from your function.",
               ),
             );
-          box.append(R(r));
+          done(R(r));
         } catch (e) {
-          box.append(el("span", "mut sm", "Preview error: " + e.message));
+          done(el("span", "mut sm", "Preview error: " + e.message));
         }
       }
       const tags = (c) => (c.tags || "").split(/[\s,]+/).filter(Boolean);
@@ -1519,7 +1568,7 @@
           a.click();
         };
         if (S.uid && S.uid == c.uid) {
-          const b = el("button", "btn", "Delete");
+          const b = el("button", "btn del", "Delete");
           b.onclick = async () => {
             if (confirm("Delete this component?")) {
               try {
@@ -1533,35 +1582,28 @@
           d.querySelector(".bar .tabs:last-child").append(b);
         }
         d.querySelector("#x").onclick = () => d.close();
-        d.onclick = (e) => e.target == d && d.close();
+        let down = false;
+        d.onmousedown = (e) => (down = e.target == d);
+        d.onclick = (e) => {
+          if (down && e.target == d) d.close();
+          down = false;
+        };
         d.showModal();
       }
-      const EX = `import flet as ft
-
-def profile_card(name="Ada Lovelace", role="Engineer", color=ft.Colors.INDIGO):
-    return ft.Card(
-        content=ft.Container(
-            padding=16,
-            content=ft.Row([
-                ft.CircleAvatar(content=ft.Text(name[0]), bgcolor=color),
-                ft.Column([
-                    ft.Text(name, weight=ft.FontWeight.BOLD),
-                    ft.Text(role, size=12),
-                ], spacing=2),
-            ]),
-        ),
-    )
-`;
       function add() {
         const d = $("#nd");
         d.innerHTML =
-          '<div class=dh><h2>Add component</h2><button class=btn id=x>✕</button></div><div class=fm><label class=fld><span>Name</span><input class=i id=n maxlength=60></label><label class=fld><span>Description</span><input class=i id=ds maxlength=200></label><label class=fld><span>Tags (comma separated)</span><input class=i id=tg maxlength=100></label><label class=fld><span>Your name (optional)</span><input class=i id=au maxlength=40></label><label class=fld><span>Python code</span><textarea class=i id=co rows=11 maxlength=8000 spellcheck=false></textarea></label><span class="mut sm">Live preview</span></div><div class=pv id=vp style="margin-top:6px"></div><div class=bar><span class="mut sm" id=er></span><button class="btn pri" id=sv>Publish</button></div>';
+          '<div class=dh><h2>Add component</h2><button class=btn id=x>✕</button></div><div class=fm><label class=fld><span>Name</span><input class=i id=n maxlength=60></label><label class=fld><span>Description</span><input class=i id=ds maxlength=200></label><label class=fld><span>Tags (comma separated)</span><input class=i id=tg maxlength=100></label><label class=fld><span>Your name (optional)</span><input class=i id=au maxlength=40></label><label class=fld><span>Python code</span><textarea class=i id=co rows=11 maxlength=8000 spellcheck=false placeholder="import flet as ft&#10;&#10;def my_component(): ..."></textarea></label><span class="mut sm">Live preview</span></div><div class=pv id=vp style="margin-top:6px"></div><div class=bar><span class="mut sm" id=er></span><button class="btn pri" id=sv>Publish</button></div>';
         const co = d.querySelector("#co"),
           vp = d.querySelector("#vp"),
           er = (m) => (d.querySelector("#er").textContent = m);
-        co.value = EX;
         d.querySelector("#au").value = localStorage.au || "";
-        const pv = () => show(vp, { id: "new", code: co.value });
+        const pv = () =>
+          co.value.trim()
+            ? show(vp, { id: "new", code: co.value })
+            : vp.replaceChildren(
+                el("span", "mut sm", "Start typing to see a live preview."),
+              );
         co.oninput = pv;
         pv();
         d.querySelector("#sv").onclick = async () => {
