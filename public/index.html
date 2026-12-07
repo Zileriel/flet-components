@@ -1,89 +1,1704 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" data-theme="light">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/13.4.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/13.4.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/13.4.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fletbox — Flet UI components</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --fg: #111;
+        --mut: #6b6b6b;
+        --bd: #e4e4e4;
+        --card: #fff;
+        --ac: #111;
+        --acfg: #fff;
+        --k: #8250df;
+        --s: #0a7f3f;
+        --c: #8a8a8a;
+        --n: #b45309;
+        --t: #0969da;
+        --f-s: #fffbfe;
+        --f-on: #1c1b1f;
+        --f-p: #6750a4;
+        --f-onp: #fff;
+        --f-sv: #e7e0ec;
+        --f-o: #79747e;
+      }
+      [data-theme="dark"] {
+        --bg: #0e0e0e;
+        --fg: #ededed;
+        --mut: #9a9a9a;
+        --bd: #2a2a2a;
+        --card: #161616;
+        --ac: #ededed;
+        --acfg: #111;
+        --k: #c4a2ff;
+        --s: #7ee2a8;
+        --c: #7a7a7a;
+        --n: #f0b36b;
+        --t: #79b8ff;
+        --f-s: #1c1b1f;
+        --f-on: #e6e1e5;
+        --f-p: #d0bcff;
+        --f-onp: #381e72;
+        --f-sv: #49454f;
+        --f-o: #938f99;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          14px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      .mut {
+        color: var(--mut);
+      }
+      .sm {
+        font-size: 12px;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--bd);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 12px 24px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        margin-right: 8px;
+      }
+      .btn {
+        border: 1px solid var(--bd);
+        background: var(--card);
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        border-color: var(--mut);
+      }
+      .btn.pri,
+      .btn.on {
+        background: var(--ac);
+        color: var(--acfg);
+        border-color: var(--ac);
+      }
+      .i {
+        border: 1px solid var(--bd);
+        background: var(--card);
+        border-radius: 8px;
+        padding: 8px 10px;
+        width: 100%;
+      }
+      .i:focus {
+        outline: 2px solid var(--mut);
+        outline-offset: -1px;
+      }
+      .sr {
+        position: relative;
+        flex: 1;
+        min-width: 200px;
+        max-width: 460px;
+      }
+      #sg {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 4px 0 0;
+        padding: 4px;
+        list-style: none;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        z-index: 9;
+      }
+      #sg li {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #sg li.on,
+      #sg li:hover {
+        background: var(--bd);
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .card:hover {
+        border-color: var(--mut);
+      }
+      .pv {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: var(--f-s);
+        color: var(--f-on);
+        font-family: Roboto, system-ui, sans-serif;
+        min-height: 140px;
+        overflow: auto;
+      }
+      .card .pv {
+        height: 170px;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .meta {
+        padding: 10px 14px;
+        border-top: 1px solid var(--bd);
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .star {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-size: 16px;
+        color: var(--mut);
+      }
+      dialog {
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        width: min(760px, 94vw);
+        max-height: 92vh;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+      }
+      .dh {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px 12px;
+      }
+      .dh h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .dh p {
+        margin: 2px 0 0;
+      }
+      dialog .pv {
+        margin: 0 20px;
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        align-items: center;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      pre {
+        margin: 0 20px 20px;
+        padding: 14px;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        overflow: auto;
+        max-height: 320px;
+        font:
+          13px/1.6 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+      }
+      i {
+        font-style: normal;
+      }
+      .k {
+        color: var(--k);
+      }
+      .s {
+        color: var(--s);
+      }
+      .c {
+        color: var(--c);
+      }
+      .n {
+        color: var(--n);
+      }
+      .t {
+        color: var(--t);
+      }
+      #pl,
+      .fm {
+        padding: 0 20px 20px;
+        display: grid;
+        gap: 10px;
+      }
+      .fm {
+        padding-bottom: 0;
+      }
+      .fld {
+        display: grid;
+        gap: 4px;
+      }
+      textarea.i {
+        font:
+          13px/1.5 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        resize: vertical;
+      }
+      #tt {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--ac);
+        color: var(--acfg);
+        padding: 8px 14px;
+        border-radius: 8px;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+        z-index: 99;
+      }
+      #tt.on {
+        opacity: 1;
+      }
+      /* rendered Flet controls */
+      .mi {
+        font-family: "Material Symbols Outlined";
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 400;
+        font-style: normal;
+        white-space: nowrap;
+        font-feature-settings: "liga";
+      }
+      .rw,
+      .cl {
+        display: flex;
+      }
+      .rw {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .cl {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cd {
+        background: var(--f-s);
+        border-radius: 12px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        margin: 4px;
+      }
+      .b {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 20px;
+        padding: 10px 24px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .bf {
+        background: var(--f-p);
+        color: var(--f-onp);
+      }
+      .be {
+        background: var(--f-sv);
+        color: var(--f-p);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+      .bt {
+        background: var(--f-sv);
+        color: var(--f-on);
+      }
+      .bo {
+        background: none;
+        color: var(--f-p);
+        border: 1px solid var(--f-o);
+      }
+      .bx {
+        background: none;
+        color: var(--f-p);
+        padding: 10px 12px;
+      }
+      .ib {
+        background: none;
+        border: 0;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--f-on);
+        cursor: pointer;
+      }
+      .tf {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        color: var(--f-o);
+        min-width: 200px;
+      }
+      .tf input {
+        padding: 14px;
+        border: 1px solid var(--f-o);
+        border-radius: 4px;
+        background: none;
+        color: var(--f-on);
+        font-size: 16px;
+        width: 100%;
+      }
+      .ch {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--f-o);
+        border-radius: 8px;
+        padding: 5px 12px;
+      }
+      .pb {
+        height: 4px;
+        background: var(--f-sv);
+        border-radius: 2px;
+        width: 200px;
+        overflow: hidden;
+      }
+      .pb i {
+        display: block;
+        height: 100%;
+        background: var(--f-p);
+      }
+      .ring {
+        width: 36px;
+        height: 36px;
+        border: 4px solid var(--f-sv);
+        border-top-color: var(--f-p);
+        border-radius: 50%;
+        animation: sp 1s linear infinite;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .av {
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--f-p);
+        color: var(--f-onp);
+        overflow: hidden;
+        background-size: cover;
+      }
+      .lt {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 16px;
+        min-width: 240px;
+      }
+      .lt .x {
+        flex: 1;
+      }
+      .lb {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      input[type="checkbox"],
+      input[type="range"] {
+        accent-color: var(--f-p);
+      }
+      .f-hr {
+        border: 0;
+        border-top: 1px solid var(--f-sv);
+        width: 100%;
+        margin: 8px 0;
       }
     </style>
   </head>
   <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
-    </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
+    <header class="top">
+      <span class="logo">Fletbox</span>
+      <div class="sr">
+        <input
+          id="q"
+          class="i"
+          placeholder="Search components or tags…"
+          autocomplete="off"
+        />
+        <ul id="sg" hidden></ul>
+      </div>
+      <select id="so" class="btn">
+        <option value="new">Newest</option>
+        <option value="old">Oldest</option>
+        <option value="az">Name A–Z</option>
+        <option value="za">Name Z–A</option>
+      </select>
+      <button id="fb" class="btn">★ Favorites</button>
+      <button id="th" class="btn" title="Toggle theme">◐</button>
+      <button id="ad" class="btn pri">+ Add</button>
+    </header>
+    <main>
+      <div id="grid"></div>
+      <p id="em" class="mut" hidden></p>
+    </main>
+    <dialog id="vd"></dialog>
+    <dialog id="nd"></dialog>
+    <div id="tt"></div>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+      import {
+        getAuth,
+        signInAnonymously,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        deleteDoc,
+        doc,
+        onSnapshot,
+        query,
+        orderBy,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
-        }
+      const app = initializeApp({
+        apiKey: "AIzaSyCj9TzDX6UtPYhk9a8CjL2zYxa90FBHIFY",
+        authDomain: "bitbyte-48254.firebaseapp.com",
+        projectId: "bitbyte-48254",
+        storageBucket: "bitbyte-48254.firebasestorage.app",
+        messagingSenderId: "817450626917",
+        appId: "1:817450626917:web:ff70ae27db8f9b4feabb8c",
       });
+      const auth = getAuth(app),
+        db = getFirestore(app);
+      onAuthStateChanged(auth, (u) => (S.uid = u && u.uid));
+      signInAnonymously(auth).catch(() => {});
+
+      /* ---------- Python-subset interpreter (for previews + playground) ---------- */
+      const X = () => {
+        throw Error("Unsupported syntax");
+      };
+      const ns = (p) =>
+        new Proxy(function () {}, {
+          get: (_, k) => (k == "$p" ? p : ns(p + "." + String(k))),
+          apply: (_, __, a) => {
+            const s = p.split("."),
+              l = s.pop();
+            return s.length == 1 && /^[A-Z]/.test(l)
+              ? { c: l, a: a[0], k: a[1] }
+              : { h: l, n: s.pop(), a: a[0], k: a[1] };
+          },
+        });
+      const rg = (a, b) =>
+        b === undefined
+          ? [...Array(a).keys()]
+          : [...Array(Math.max(0, b - a)).keys()].map((x) => x + a);
+      const BI = Object.assign(Object.create(null), {
+        len: (a) => a[0].length,
+        str: (a) => String(a[0]),
+        int: (a) => parseInt(a[0]),
+        float: (a) => parseFloat(a[0]),
+        range: (a) => rg(a[0], a[1]),
+        min: (a) => Math.min(...(a.length > 1 ? a : a[0])),
+        max: (a) => Math.max(...(a.length > 1 ? a : a[0])),
+        abs: (a) => Math.abs(a[0]),
+        round: (a) => +(+a[0]).toFixed(a[1] || 0),
+        sum: (a) => a[0].reduce((x, y) => x + y, 0),
+        list: (a) => [...a[0]],
+        enumerate: (a) => a[0].map((x, i) => [i, x]),
+      });
+      const SM = {
+        upper: (s) => s.toUpperCase(),
+        lower: (s) => s.toLowerCase(),
+        strip: (s) => s.trim(),
+        title: (s) => s.replace(/\b\w/g, (c) => c.toUpperCase()),
+        capitalize: (s) => s[0].toUpperCase() + s.slice(1),
+        join: (s, p) => p[0].join(s),
+      };
+      function lex(src) {
+        const re =
+            /[ \t]*(?:(#[^\n]*)|(\r?\n)([ \t]*)|([rRfFbB]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\d+\.?\d*)|([A-Za-z_]\w*)|(\*\*|==|!=|<=|>=|\/\/|[-+*\/%<>=()\[\]{},:.]))/y,
+          T = [];
+        let d = 0,
+          pos = 0,
+          m;
+        while (pos < src.length) {
+          re.lastIndex = pos;
+          m = re.exec(src);
+          if (!m) {
+            if (src.slice(pos).trim()) X();
+            break;
+          }
+          pos = re.lastIndex;
+          if (m[2]) {
+            if (!d) T.push({ t: "nl", v: m[3].length });
+          } else if (m[4]) T.push({ t: "s", v: m[4] });
+          else if (m[5]) T.push({ t: "n", v: m[5] });
+          else if (m[6]) T.push({ t: "id", v: m[6] });
+          else if (m[7]) {
+            const o = m[7];
+            d += "([{".includes(o) ? 1 : ")]}".includes(o) ? -1 : 0;
+            T.push({ t: "o", v: o });
+          }
+        }
+        T.push({ t: "nl", v: 0 });
+        return T;
+      }
+      function lines(T) {
+        const L = [];
+        let ind = 0,
+          t = [];
+        for (const k of T) {
+          if (k.t == "nl") {
+            if (t.length) L.push({ ind, t });
+            t = [];
+            ind = k.v;
+          } else t.push(k);
+        }
+        return L;
+      }
+      function P(T) {
+        let i = 0;
+        const is = (v) => T[i] && T[i].v === v && T[i].t != "s",
+          ea = (v) => is(v) && ++i;
+        const bin = (nx, ops) => () => {
+          let a = nx();
+          for (;;) {
+            const t = T[i];
+            if (!(t && t.t == "o" && ops[t.v])) return a;
+            i++;
+            const l = a,
+              r = nx(),
+              f = ops[t.v];
+            a = (e) => f(l(e), r(e));
+          }
+        };
+        function sx(raw) {
+          const m = raw.match(/^([a-zA-Z]*)("""|'''|"|')([\s\S]*)\2$/),
+            pf = m[1].toLowerCase(),
+            b = m[3],
+            un = (s) =>
+              pf.includes("r")
+                ? s
+                : s.replace(/\\(.)/g, (_, c) =>
+                    c == "n" ? "\n" : c == "t" ? "\t" : c,
+                  );
+          if (!pf.includes("f")) {
+            const v = un(b);
+            return () => v;
+          }
+          const parts = [];
+          b.replace(/\{\{|\}\}|\{([^{}]+)\}|[^{}]+/g, (s, x) => {
+            if (x) {
+              const fm = x.match(/:\.(\d)f$/),
+                f = P(lex(x.replace(/![rs]$|:[^'"]*$/, ""))).ex();
+              parts.push((e) => {
+                const v = f(e);
+                return fm
+                  ? (+v).toFixed(+fm[1])
+                  : typeof v == "object"
+                    ? JSON.stringify(v)
+                    : v;
+              });
+            } else {
+              const t = s == "{{" ? "{" : s == "}}" ? "}" : un(s);
+              parts.push(() => t);
+            }
+            return s;
+          });
+          return (e) => parts.map((p) => p(e)).join("");
+        }
+        function args() {
+          const pos = [],
+            kw = [];
+          while (!ea(")")) {
+            if (
+              T[i] &&
+              T[i].t == "id" &&
+              T[i + 1] &&
+              T[i + 1].v == "=" &&
+              T[i + 1].t == "o"
+            ) {
+              const k = T[i].v;
+              i += 2;
+              kw.push([k, ex()]);
+            } else pos.push(ex());
+            ea(",");
+          }
+          return { pos, kw };
+        }
+        function at() {
+          const t = T[i++];
+          if (!t || t.t == "nl") X();
+          if (t.t == "n") {
+            const v = +t.v;
+            return () => v;
+          }
+          if (t.t == "s") {
+            let f = sx(t.v);
+            while (T[i] && T[i].t == "s") {
+              const g = sx(T[i++].v),
+                h = f;
+              f = (e) => h(e) + g(e);
+            }
+            return f;
+          }
+          if (t.t == "id") {
+            const v = t.v;
+            if (v == "True") return () => true;
+            if (v == "False") return () => false;
+            if (v == "None") return () => null;
+            return (e) => (v in e ? e[v] : BI[v] || ns(v));
+          }
+          if (t.v == "(") {
+            if (ea(")")) return () => [];
+            const xs = [ex()];
+            let tp = 0;
+            while (ea(",")) {
+              tp = 1;
+              if (is(")")) break;
+              xs.push(ex());
+            }
+            ea(")");
+            return tp ? (e) => xs.map((x) => x(e)) : xs[0];
+          }
+          if (t.v == "[") {
+            if (ea("]")) return () => [];
+            const f = ex();
+            if (ea("for")) {
+              const vs = [];
+              do vs.push(T[i++].v);
+              while (ea(","));
+              ea("in");
+              const it = or(),
+                cd = ea("if") ? or() : null;
+              ea("]");
+              return (e) => {
+                const o = [];
+                for (const x of it(e)) {
+                  const c = Object.create(e);
+                  vs.length > 1
+                    ? vs.forEach((n, j) => (c[n] = x[j]))
+                    : (c[vs[0]] = x);
+                  if (!cd || cd(c)) o.push(f(c));
+                }
+                return o;
+              };
+            }
+            const xs = [f];
+            while (ea(",")) {
+              if (is("]")) break;
+              xs.push(ex());
+            }
+            ea("]");
+            return (e) => xs.map((x) => x(e));
+          }
+          if (t.v == "{") {
+            const ks = [];
+            while (!ea("}")) {
+              const k = ex();
+              ea(":");
+              ks.push([k, ex()]);
+              ea(",");
+            }
+            return (e) => Object.fromEntries(ks.map(([k, v]) => [k(e), v(e)]));
+          }
+          X();
+        }
+        function po() {
+          let a = at();
+          for (;;) {
+            if (ea(".")) {
+              const n = T[i++].v,
+                o = a;
+              a = (e) => {
+                const v = o(e);
+                return typeof v == "string" && SM[n]
+                  ? (p) => SM[n](v, p)
+                  : v == null
+                    ? null
+                    : v[n];
+              };
+            } else if (ea("(")) {
+              const { pos, kw } = args(),
+                f = a;
+              a = (e) =>
+                f(e)(
+                  pos.map((p) => p(e)),
+                  Object.fromEntries(kw.map(([k, v]) => [k, v(e)])),
+                );
+            } else if (ea("[")) {
+              const x = ex(),
+                o = a;
+              ea("]");
+              a = (e) => o(e)[x(e)];
+            } else return a;
+          }
+        }
+        function pw() {
+          const a = po();
+          if (ea("**")) {
+            const b = un();
+            return (e) => a(e) ** b(e);
+          }
+          return a;
+        }
+        function un() {
+          if (ea("-")) {
+            const a = un();
+            return (e) => -a(e);
+          }
+          if (ea("+")) return un();
+          return pw();
+        }
+        const ml = bin(un, {
+            "*": (x, y) => x * y,
+            "/": (x, y) => x / y,
+            "//": (x, y) => Math.floor(x / y),
+            "%": (x, y) => x % y,
+          }),
+          ad = bin(ml, { "+": (x, y) => x + y, "-": (x, y) => x - y });
+        function cm() {
+          let a = ad();
+          for (;;) {
+            const t = T[i],
+              o =
+                t &&
+                t.t == "o" &&
+                ["==", "!=", "<", ">", "<=", ">="].includes(t.v)
+                  ? T[i++].v
+                  : ea("in")
+                    ? "in"
+                    : null;
+            if (!o) return a;
+            const l = a,
+              r = ad();
+            a = (e) => {
+              const x = l(e),
+                y = r(e);
+              return o == "=="
+                ? x == y
+                : o == "!="
+                  ? x != y
+                  : o == "<"
+                    ? x < y
+                    : o == ">"
+                      ? x > y
+                      : o == "<="
+                        ? x <= y
+                        : o == ">="
+                          ? x >= y
+                          : y.includes(x);
+            };
+          }
+        }
+        function nt() {
+          if (ea("not")) {
+            const a = nt();
+            return (e) => !a(e);
+          }
+          return cm();
+        }
+        function an() {
+          let a = nt();
+          while (ea("and")) {
+            const l = a,
+              r = nt();
+            a = (e) => l(e) && r(e);
+          }
+          return a;
+        }
+        function or() {
+          let a = an();
+          while (ea("or")) {
+            const l = a,
+              r = an();
+            a = (e) => l(e) || r(e);
+          }
+          return a;
+        }
+        function ex() {
+          const a = or();
+          if (ea("if")) {
+            const c = or();
+            if (!ea("else")) X();
+            const b = ex();
+            return (e) => (c(e) ? a(e) : b(e));
+          }
+          return a;
+        }
+        return { ex };
+      }
+      function build(code) {
+        const L = lines(lex(code)),
+          top = [],
+          B = [];
+        let fn = null;
+        const mk = (t) => {
+          const v = t[0].v;
+          if (t[0].t == "s" || ["import", "from", "pass"].includes(v)) return;
+          if (
+            [
+              "if",
+              "for",
+              "while",
+              "with",
+              "try",
+              "else",
+              "elif",
+              "class",
+              "async",
+              "global",
+              "def",
+              "lambda",
+            ].includes(v)
+          )
+            throw Error("Unsupported statement: " + v);
+          if (v == "return") return { r: P(t.slice(1)).ex() };
+          if (t[0].t == "id" && t[1] && t[1].v == "=")
+            return { a: v, x: P(t.slice(2)).ex() };
+          return { x: P(t).ex(), s: 1 };
+        };
+        for (let k = 0; k < L.length; k++) {
+          const l = L[k];
+          if (l.ind == 0 && l.t[0].v == "def" && !fn) {
+            const t = l.t,
+              ps = [];
+            let d = 0,
+              cur = [];
+            for (let j = 3; j < t.length; j++) {
+              const o = t[j],
+                op = o.t == "o";
+              if (d == 0 && op && o.v == ")") break;
+              if (op && "([{".includes(o.v)) d++;
+              if (op && ")]}".includes(o.v)) d--;
+              if (d == 0 && op && o.v == ",") {
+                ps.push(cur);
+                cur = [];
+              } else cur.push(o);
+            }
+            if (cur.length) ps.push(cur);
+            fn = {
+              ps: ps.map((q) => {
+                const eq = q.findIndex((o) => o.v == "=" && o.t == "o");
+                let dv = null;
+                if (eq > 0)
+                  try {
+                    dv = P(q.slice(eq + 1)).ex()(Object.create(null));
+                  } catch {}
+                return { n: q[0].v, d: dv };
+              }),
+            };
+            while (L[k + 1] && L[k + 1].ind > 0) {
+              const s = mk(L[++k].t);
+              s && B.push(s);
+            }
+          } else if (l.ind == 0) {
+            const s = mk(l.t);
+            s && top.push(s);
+          }
+        }
+        const exec = (Sx, e) => {
+          let last, ret;
+          for (const s of Sx) {
+            if (s.r) return s.r(e);
+            const v = s.x(e);
+            if (s.a) e[s.a] = v;
+            if (s.s && v && v.h == "add" && v.n == "page") ret = ret ?? v.a[0];
+            else last = v;
+          }
+          return ret ?? last;
+        };
+        return {
+          params: fn ? fn.ps : [],
+          run: (v) => {
+            const g = Object.create(null),
+              r = exec(top, g);
+            if (!fn) return r;
+            const e = Object.create(g);
+            fn.ps.forEach((p) => (e[p.n] = p.n in v ? v[p.n] : p.d));
+            return exec(B, e);
+          },
+        };
+      }
+
+      /* ---------- Flet control renderer ---------- */
+      const PAL = {
+        red: "#f44336",
+        pink: "#e91e63",
+        purple: "#9c27b0",
+        deep_purple: "#673ab7",
+        indigo: "#3f51b5",
+        blue: "#2196f3",
+        light_blue: "#03a9f4",
+        cyan: "#00bcd4",
+        teal: "#009688",
+        green: "#4caf50",
+        light_green: "#8bc34a",
+        lime: "#cddc39",
+        yellow: "#ffeb3b",
+        amber: "#ffc107",
+        orange: "#ff9800",
+        deep_orange: "#ff5722",
+        brown: "#795548",
+        grey: "#9e9e9e",
+        blue_grey: "#607d8b",
+      };
+      const SEM = {
+        primary: "var(--f-p)",
+        on_primary: "var(--f-onp)",
+        surface: "var(--f-s)",
+        on_surface: "var(--f-on)",
+        surface_variant: "var(--f-sv)",
+        outline: "var(--f-o)",
+        error: "#b3261e",
+        white: "#fff",
+        black: "#000",
+        transparent: "transparent",
+      };
+      const JC = {
+        START: "flex-start",
+        CENTER: "center",
+        END: "flex-end",
+        SPACE_BETWEEN: "space-between",
+        SPACE_AROUND: "space-around",
+        SPACE_EVENLY: "space-evenly",
+        STRETCH: "stretch",
+      };
+      const TS = Object.fromEntries(
+        "DISPLAY_LARGE:57,DISPLAY_MEDIUM:45,DISPLAY_SMALL:36,HEADLINE_LARGE:32,HEADLINE_MEDIUM:28,HEADLINE_SMALL:24,TITLE_LARGE:22,TITLE_MEDIUM:16,TITLE_SMALL:14,BODY_LARGE:16,BODY_MEDIUM:14,BODY_SMALL:12,LABEL_LARGE:14,LABEL_MEDIUM:12,LABEL_SMALL:11"
+          .split(",")
+          .map((s) => s.split(":")),
+      );
+      const POS = {
+        Text: "value",
+        ElevatedButton: "text",
+        FilledButton: "text",
+        FilledTonalButton: "text",
+        OutlinedButton: "text",
+        TextButton: "text",
+        IconButton: "icon",
+        Icon: "icon",
+        Container: "content",
+        Card: "content",
+        Row: "controls",
+        Column: "controls",
+        Chip: "label",
+        Checkbox: "label",
+        Switch: "label",
+        CircleAvatar: "content",
+        Image: "src",
+        TextField: "value",
+      };
+      const px = (v) => (typeof v == "number" ? v + "px" : v);
+      const nm = (v) =>
+        v == null
+          ? ""
+          : typeof v == "function"
+            ? v.$p.split(".").pop()
+            : String(v);
+      const fw = (v) =>
+        nm(v).toUpperCase() == "BOLD" ? 700 : +(nm(v).match(/\d+/) || [400])[0];
+      function col(v) {
+        if (v == null) return "";
+        if (typeof v == "object" && v.h == "with_opacity")
+          return `color-mix(in srgb,${col(v.a[1] ?? v.k.color)} ${(v.a[0] ?? v.k.opacity) * 100}%,transparent)`;
+        const l = nm(v).toLowerCase().replace("_accent", ""),
+          [, b, sh] = l.match(/^(.*?)(?:_(\d+))?$/);
+        if (PAL[b]) {
+          const s = +sh || 500;
+          return s == 500
+            ? PAL[b]
+            : s < 500
+              ? `color-mix(in srgb,${PAL[b]},#fff ${(500 - s) / 5}%)`
+              : `color-mix(in srgb,${PAL[b]},#000 ${(s - 500) * 0.12}%)`;
+        }
+        return SEM[l] || l;
+      }
+      function box(v, r) {
+        if (v == null || typeof v == "function") return "";
+        if (typeof v == "number") return v + "px";
+        const k = v.k || {},
+          a = v.a || [];
+        if (v.h == "all") return (a[0] ?? k.value ?? 0) + "px";
+        if (v.h == "symmetric")
+          return (
+            (k.vertical ?? a[0] ?? 0) +
+            "px " +
+            (k.horizontal ?? a[1] ?? 0) +
+            "px"
+          );
+        return (
+          r
+            ? [k.top_left, k.top_right, k.bottom_right, k.bottom_left]
+            : [k.top, k.right, k.bottom, k.left]
+        )
+          .map((x) => (x || 0) + "px")
+          .join(" ");
+      }
+      const bd = (v) =>
+        v && v.h
+          ? `${v.a[0] ?? v.k.width ?? 1}px solid ${col(v.a[1] ?? v.k.color) || "var(--f-o)"}`
+          : "";
+      function al(v) {
+        let s = nm(v).toLowerCase();
+        if (v && v.c == "Alignment") {
+          const x = v.a[0] ?? 0,
+            y = v.a[1] ?? 0;
+          s =
+            (y < 0 ? "top_" : y > 0 ? "bottom_" : "") +
+            (x < 0 ? "left" : x > 0 ? "right" : "center");
+        }
+        return [
+          s.includes("left")
+            ? "flex-start"
+            : s.includes("right")
+              ? "flex-end"
+              : "center",
+          s.includes("top")
+            ? "flex-start"
+            : s.includes("bottom")
+              ? "flex-end"
+              : "center",
+        ];
+      }
+      function st(n, p) {
+        const s = n.style;
+        if (p.width != null) s.width = px(p.width);
+        if (p.height != null) s.height = px(p.height);
+        if (p.bgcolor != null) s.background = col(p.bgcolor);
+        if (p.padding != null) s.padding = box(p.padding);
+        if (p.margin != null) s.margin = box(p.margin);
+        if (p.border_radius != null) s.borderRadius = box(p.border_radius, 1);
+        if (p.border != null) s.border = bd(p.border);
+        if (p.opacity != null) s.opacity = p.opacity;
+        if (p.expand) s.flex = 1;
+        if (p.visible === false) s.display = "none";
+        if (p.disabled) s.opacity = 0.5;
+      }
+      const E = (t, c) => el(t, "f " + c);
+      const ic = (n, c, z) => {
+        const s = E("span", "mi", nm(n).toLowerCase());
+        if (c != null) s.style.color = col(c);
+        if (z) s.style.fontSize = z + "px";
+        return s;
+      };
+      function R(x) {
+        if (x == null || x === false) return document.createTextNode("");
+        if (typeof x == "function") return document.createTextNode(nm(x));
+        if (Array.isArray(x)) {
+          const f = document.createDocumentFragment();
+          x.forEach((y) => f.append(R(y)));
+          return f;
+        }
+        if (typeof x != "object" || !x.c)
+          return document.createTextNode(typeof x == "object" ? "" : String(x));
+        const c = x.c,
+          p = { ...x.k };
+        if (POS[c] && x.a[0] !== undefined) p[POS[c]] = x.a[0];
+        let n;
+        if (c == "Text") {
+          n = E("span", "tx");
+          n.textContent = p.value ?? "";
+          const z = p.size ?? TS[nm(p.style).toUpperCase()];
+          if (z) n.style.fontSize = z + "px";
+          if (p.weight) n.style.fontWeight = fw(p.weight);
+          if (p.color != null) n.style.color = col(p.color);
+          if (p.italic) n.style.fontStyle = "italic";
+          if (p.text_align) n.style.textAlign = nm(p.text_align).toLowerCase();
+        } else if (/Button$/.test(c) && c != "IconButton") {
+          n = E(
+            "button",
+            "b " +
+              ({
+                ElevatedButton: "be",
+                FilledButton: "bf",
+                FilledTonalButton: "bt",
+                OutlinedButton: "bo",
+                TextButton: "bx",
+              }[c] || "bf"),
+          );
+          if (p.icon) n.append(ic(p.icon, p.icon_color));
+          n.append(
+            p.content ? R(p.content) : document.createTextNode(p.text ?? ""),
+          );
+          if (p.color != null) n.style.color = col(p.color);
+        } else if (c == "IconButton") {
+          n = E("button", "ib");
+          n.append(ic(p.icon, p.icon_color, p.icon_size));
+        } else if (c == "Icon") {
+          n = ic(p.icon ?? p.name, p.color, p.size);
+        } else if (c == "Row" || c == "Column") {
+          n = E("div", c == "Row" ? "rw" : "cl");
+          const s = n.style;
+          s.gap = px(p.spacing ?? 10);
+          const m = JC[nm(p.alignment).toUpperCase()],
+            q =
+              JC[
+                nm(
+                  c == "Row" ? p.vertical_alignment : p.horizontal_alignment,
+                ).toUpperCase()
+              ];
+          if (m) s.justifyContent = m;
+          if (q) s.alignItems = q;
+          if (p.wrap) s.flexWrap = "wrap";
+          n.append(R(p.controls));
+        } else if (c == "Container") {
+          n = E("div", "ct");
+          if (p.alignment != null) {
+            const [a, b] = al(p.alignment);
+            Object.assign(n.style, {
+              display: "flex",
+              justifyContent: a,
+              alignItems: b,
+            });
+          }
+          n.append(R(p.content));
+        } else if (c == "Card") {
+          n = E("div", "cd");
+          n.append(R(p.content));
+        } else if (c == "Divider") {
+          n = E("hr", "f-hr");
+        } else if (c == "TextField") {
+          n = E("label", "tf");
+          const i = el("input");
+          i.value = p.value ?? "";
+          i.placeholder = p.hint_text ?? "";
+          if (p.password) i.type = "password";
+          n.append(el("span", "", p.label ?? ""), i);
+        } else if (c == "Checkbox" || c == "Switch") {
+          n = E("label", "lb");
+          const i = el("input");
+          i.type = "checkbox";
+          i.checked = !!p.value;
+          n.append(i, R(p.label));
+        } else if (c == "Slider") {
+          n = E("input", "");
+          n.type = "range";
+          n.min = p.min ?? 0;
+          n.max = p.max ?? 100;
+          n.value = p.value ?? p.min ?? 0;
+          if (p.width == null) n.style.width = "200px";
+        } else if (c == "Chip") {
+          n = E("span", "ch");
+          if (p.leading) n.append(R(p.leading));
+          n.append(R(p.label));
+        } else if (c == "ProgressBar") {
+          n = E("div", "pb");
+          const b = el("i");
+          b.style.width = (p.value != null ? p.value * 100 : 40) + "%";
+          if (p.color != null) b.style.background = col(p.color);
+          n.append(b);
+        } else if (c == "ProgressRing") {
+          n = E("div", "ring");
+        } else if (c == "CircleAvatar") {
+          n = E("div", "av");
+          const z = (p.radius ?? 20) * 2;
+          n.style.width = n.style.height = z + "px";
+          if (p.foreground_image_src)
+            n.style.backgroundImage = `url("${p.foreground_image_src}")`;
+          n.append(R(p.content));
+        } else if (c == "Image") {
+          n = E("img", "");
+          n.src = p.src ?? "";
+          if (p.fit) n.style.objectFit = nm(p.fit).toLowerCase();
+        } else if (c == "ListTile") {
+          n = E("div", "lt");
+          if (p.leading) n.append(R(p.leading));
+          const t = el("div", "x");
+          t.append(R(p.title));
+          if (p.subtitle) {
+            const s = el("div", "mut sm");
+            s.append(R(p.subtitle));
+            t.append(s);
+          }
+          n.append(t);
+          if (p.trailing) n.append(R(p.trailing));
+        } else {
+          n = E("div", "un");
+          if (p.content || p.controls) n.append(R(p.content), R(p.controls));
+          else n.textContent = "‹" + c + "›";
+        }
+        st(n, p);
+        return n;
+      }
+
+      /* ---------- syntax highlight ---------- */
+      const KW =
+        /^(def|return|import|from|as|if|else|elif|for|in|and|or|not|class|None|True|False|lambda|pass|while|with|try|except|self|async|await)$/;
+      const esc = (s) =>
+        s.replace(
+          /[&<>]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c],
+        );
+      const hl = (c) =>
+        c.replace(
+          /("""[\s\S]*?"""|'''[\s\S]*?'''|\b[fr]?"(?:\\.|[^"\\\n])*"|\b[fr]?'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#[^\n]*)|\b(\d+\.?\d*)\b|\b([A-Za-z_]\w*)\b|([&<>])/g,
+          (m, s, cm, n, w, e) =>
+            s
+              ? `<i class=s>${esc(s)}</i>`
+              : cm
+                ? `<i class=c>${esc(cm)}</i>`
+                : n
+                  ? `<i class=n>${n}</i>`
+                  : w
+                    ? KW.test(w)
+                      ? `<i class=k>${w}</i>`
+                      : /^[A-Z]/.test(w)
+                        ? `<i class=t>${w}</i>`
+                        : w
+                    : esc(e),
+        );
+
+      /* ---------- app ---------- */
+      const $ = (s) => document.querySelector(s);
+      function el(t, c, x) {
+        const n = document.createElement(t);
+        if (c) n.className = c;
+        if (x != null) n.textContent = x;
+        return n;
+      }
+      const S = {
+        items: [],
+        q: "",
+        so: "new",
+        fav: false,
+        uid: null,
+        favs: new Set(JSON.parse(localStorage.favs || "[]")),
+      };
+      const toast = (m) => {
+        const t = $("#tt");
+        t.textContent = m;
+        t.classList.add("on");
+        clearTimeout(toast.h);
+        toast.h = setTimeout(() => t.classList.remove("on"), 2000);
+      };
+      const cache = new Map();
+      const comp = (c) => {
+        const k = c.id + "\0" + c.code;
+        if (!cache.has(k)) {
+          try {
+            cache.set(k, build(c.code));
+          } catch (e) {
+            cache.set(k, { err: e.message });
+          }
+        }
+        return cache.get(k);
+      };
+      function show(box, c, vals) {
+        const b = comp(c);
+        box.replaceChildren();
+        if (b.err)
+          return box.append(
+            el("span", "mut sm", "Preview unavailable: " + b.err),
+          );
+        try {
+          const r = b.run(vals || {});
+          if (r == null)
+            return box.append(
+              el(
+                "span",
+                "mut sm",
+                "Nothing to render — return a control from your function.",
+              ),
+            );
+          box.append(R(r));
+        } catch (e) {
+          box.append(el("span", "mut sm", "Preview error: " + e.message));
+        }
+      }
+      const tags = (c) => (c.tags || "").split(/[\s,]+/).filter(Boolean);
+      function fav(id) {
+        S.favs.has(id) ? S.favs.delete(id) : S.favs.add(id);
+        localStorage.favs = JSON.stringify([...S.favs]);
+        if (S.fav) draw();
+      }
+      function card(c) {
+        const d = el("div", "card"),
+          p = el("div", "pv"),
+          m = el("div", "meta"),
+          t = el("div", "row"),
+          s = el("button", "star", S.favs.has(c.id) ? "★" : "☆");
+        show(p, c);
+        s.onclick = (e) => {
+          e.stopPropagation();
+          fav(c.id);
+          s.textContent = S.favs.has(c.id) ? "★" : "☆";
+        };
+        t.append(el("b", "", c.name), s);
+        m.append(t, el("div", "mut sm", c.tags || c.description || ""));
+        d.append(p, m);
+        d.tabIndex = 0;
+        d.onclick = () => open(c);
+        d.onkeydown = (e) => e.key == "Enter" && open(c);
+        return d;
+      }
+      function draw() {
+        const q = S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const a = S.items.filter(
+          (c) =>
+            (!S.fav || S.favs.has(c.id)) &&
+            q.every((w) =>
+              [c.name, c.description, c.tags, c.code]
+                .join(" ")
+                .toLowerCase()
+                .includes(w),
+            ),
+        );
+        a.sort(
+          {
+            new: (x, y) => y.t - x.t,
+            old: (x, y) => x.t - y.t,
+            az: (x, y) => x.name.localeCompare(y.name),
+            za: (x, y) => y.name.localeCompare(x.name),
+          }[S.so],
+        );
+        $("#grid").replaceChildren(...a.map(card));
+        const em = $("#em");
+        em.hidden = !!a.length;
+        em.textContent = S.items.length
+          ? "No components match."
+          : "No components yet — add the first one.";
+      }
+      function open(c) {
+        const d = $("#vd");
+        d.innerHTML =
+          '<div class=dh><div><h2></h2><p class="mut sm"></p></div><button class=btn id=x>✕</button></div><div class=pv id=vp></div><div class=bar><div class=tabs><button class="btn on" data-t=cd>Code</button><button class=btn data-t=pl>Playground</button></div><div class=tabs><button class=btn id=cp>Copy</button><button class=btn id=dl>Download</button><button class=btn id=fv></button></div></div><pre id=cd></pre><div id=pl hidden></div>';
+        d.querySelector("h2").textContent = c.name;
+        d.querySelector("p").textContent = [
+          c.description,
+          c.author && "by " + c.author,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        const vp = d.querySelector("#vp"),
+          pl = d.querySelector("#pl"),
+          vals = {};
+        d.querySelector("#cd").innerHTML = hl(c.code);
+        show(vp, c);
+        (comp(c).params || [])
+          .filter((p) => p.n != "page")
+          .forEach((p) => {
+            const dv = typeof p.d == "function" ? nm(p.d) : p.d,
+              t = typeof dv,
+              i = el("input", t == "boolean" ? "" : "i"),
+              l = el("label", "fld");
+            vals[p.n] = p.d;
+            if (t == "boolean") {
+              i.type = "checkbox";
+              i.checked = dv;
+            } else if (t == "number") {
+              i.type = "number";
+              i.value = dv;
+            } else
+              i.value =
+                dv == null ? "" : t == "string" ? dv : JSON.stringify(dv);
+            i.oninput = () => {
+              vals[p.n] =
+                t == "boolean"
+                  ? i.checked
+                  : t == "number"
+                    ? +i.value
+                    : t == "string" || dv == null
+                      ? i.value
+                      : (() => {
+                          try {
+                            return JSON.parse(i.value);
+                          } catch {
+                            return i.value;
+                          }
+                        })();
+              show(vp, c, vals);
+            };
+            l.append(
+              el("span", "mut sm", p.n + " · " + (dv == null ? "text" : t)),
+              i,
+            );
+            pl.append(l);
+          });
+        if (!pl.children.length)
+          pl.append(
+            el(
+              "p",
+              "mut",
+              'No parameters yet. Wrap the component in a function with arguments, e.g. def card(title="Hello"), to make it configurable here.',
+            ),
+          );
+        d.querySelectorAll("[data-t]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              d.querySelectorAll("[data-t]").forEach((x) => {
+                x.classList.toggle("on", x == b);
+                d.querySelector("#" + x.dataset.t).hidden = x != b;
+              });
+            }),
+        );
+        const fv = d.querySelector("#fv"),
+          sf = () =>
+            (fv.textContent = S.favs.has(c.id) ? "★ Saved" : "☆ Favorite");
+        sf();
+        fv.onclick = () => {
+          fav(c.id);
+          sf();
+          draw();
+        };
+        d.querySelector("#cp").onclick = () =>
+          navigator.clipboard.writeText(c.code).then(
+            () => toast("Copied to clipboard"),
+            () => toast("Copy failed"),
+          );
+        d.querySelector("#dl").onclick = () => {
+          const a = el("a");
+          a.href = URL.createObjectURL(
+            new Blob([c.code], { type: "text/x-python" }),
+          );
+          a.download =
+            (c.name.toLowerCase().replace(/\W+/g, "_") || "component") + ".py";
+          a.click();
+        };
+        if (S.uid && S.uid == c.uid) {
+          const b = el("button", "btn", "Delete");
+          b.onclick = async () => {
+            if (confirm("Delete this component?")) {
+              try {
+                await deleteDoc(doc(db, "components", c.id));
+                d.close();
+              } catch (e) {
+                toast(e.message);
+              }
+            }
+          };
+          d.querySelector(".bar .tabs:last-child").append(b);
+        }
+        d.querySelector("#x").onclick = () => d.close();
+        d.onclick = (e) => e.target == d && d.close();
+        d.showModal();
+      }
+      const EX = `import flet as ft
+
+def profile_card(name="Ada Lovelace", role="Engineer", color=ft.Colors.INDIGO):
+    return ft.Card(
+        content=ft.Container(
+            padding=16,
+            content=ft.Row([
+                ft.CircleAvatar(content=ft.Text(name[0]), bgcolor=color),
+                ft.Column([
+                    ft.Text(name, weight=ft.FontWeight.BOLD),
+                    ft.Text(role, size=12),
+                ], spacing=2),
+            ]),
+        ),
+    )
+`;
+      function add() {
+        const d = $("#nd");
+        d.innerHTML =
+          '<div class=dh><h2>Add component</h2><button class=btn id=x>✕</button></div><div class=fm><label class=fld><span>Name</span><input class=i id=n maxlength=60></label><label class=fld><span>Description</span><input class=i id=ds maxlength=200></label><label class=fld><span>Tags (comma separated)</span><input class=i id=tg maxlength=100></label><label class=fld><span>Your name (optional)</span><input class=i id=au maxlength=40></label><label class=fld><span>Python code</span><textarea class=i id=co rows=11 maxlength=8000 spellcheck=false></textarea></label><span class="mut sm">Live preview</span></div><div class=pv id=vp style="margin-top:6px"></div><div class=bar><span class="mut sm" id=er></span><button class="btn pri" id=sv>Publish</button></div>';
+        const co = d.querySelector("#co"),
+          vp = d.querySelector("#vp"),
+          er = (m) => (d.querySelector("#er").textContent = m);
+        co.value = EX;
+        d.querySelector("#au").value = localStorage.au || "";
+        const pv = () => show(vp, { id: "new", code: co.value });
+        co.oninput = pv;
+        pv();
+        d.querySelector("#sv").onclick = async () => {
+          const f = {
+            name: d.querySelector("#n").value.trim(),
+            description: d.querySelector("#ds").value.trim(),
+            tags: d.querySelector("#tg").value.trim(),
+            author: d.querySelector("#au").value.trim(),
+            code: co.value,
+          };
+          if (!f.name || !f.code.trim())
+            return er("Name and code are required.");
+          try {
+            if (!auth.currentUser) await signInAnonymously(auth);
+            await addDoc(collection(db, "components"), {
+              ...f,
+              uid: auth.currentUser.uid,
+              createdAt: serverTimestamp(),
+            });
+            localStorage.au = f.author;
+            d.close();
+            toast("Published");
+          } catch (e) {
+            er(
+              e.code == "permission-denied"
+                ? "Permission denied — deploy the Firestore rules."
+                : e.code == "auth/operation-not-allowed"
+                  ? "Enable Anonymous sign-in in Firebase Authentication."
+                  : e.message,
+            );
+          }
+        };
+        d.querySelector("#x").onclick = () => d.close();
+        d.showModal();
+      }
+
+      /* search + suggestions */
+      const q = $("#q"),
+        sg = $("#sg");
+      let ai = -1,
+        cands = [];
+      function pick(k) {
+        q.value = k;
+        S.q = k;
+        sg.hidden = true;
+        draw();
+      }
+      function sug() {
+        const v = q.value.toLowerCase().trim();
+        if (!v) {
+          sg.hidden = true;
+          return;
+        }
+        const m = new Map();
+        S.items.forEach((c) => {
+          m.set(c.name, "component");
+          tags(c).forEach((t) => m.has(t) || m.set(t, "tag"));
+        });
+        const sw = (k) => (k.toLowerCase().startsWith(v) ? 1 : 0);
+        cands = [...m]
+          .filter(([k]) => k.toLowerCase().includes(v) && k.toLowerCase() != v)
+          .sort((a, b) => sw(b[0]) - sw(a[0]) || a[0].localeCompare(b[0]))
+          .slice(0, 7);
+        ai = -1;
+        sg.replaceChildren(
+          ...cands.map(([k, t]) => {
+            const li = el("li");
+            li.append(el("span", "", k), el("small", "mut", t));
+            li.onmousedown = (e) => {
+              e.preventDefault();
+              pick(k);
+            };
+            return li;
+          }),
+        );
+        sg.hidden = !cands.length;
+      }
+      q.oninput = () => {
+        S.q = q.value;
+        draw();
+        sug();
+      };
+      q.onfocus = sug;
+      q.onblur = () => (sg.hidden = true);
+      q.onkeydown = (e) => {
+        if (e.key == "ArrowDown" || e.key == "ArrowUp") {
+          e.preventDefault();
+          if (!cands.length) return;
+          ai =
+            (ai + (e.key == "ArrowDown" ? 1 : -1) + cands.length) %
+            cands.length;
+          [...sg.children].forEach((li, i) =>
+            li.classList.toggle("on", i == ai),
+          );
+        } else if (e.key == "Enter" && ai >= 0) pick(cands[ai][0]);
+        else if (e.key == "Escape") sg.hidden = true;
+      };
+      $("#so").onchange = (e) => {
+        S.so = e.target.value;
+        draw();
+      };
+      $("#fb").onclick = (e) => {
+        S.fav = !S.fav;
+        e.target.classList.toggle("on", S.fav);
+        draw();
+      };
+      $("#ad").onclick = add;
+      const root = document.documentElement;
+      root.dataset.theme =
+        localStorage.th ||
+        (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+      $("#th").onclick = () => {
+        root.dataset.theme = localStorage.th =
+          root.dataset.theme == "dark" ? "light" : "dark";
+      };
+
+      onSnapshot(
+        query(collection(db, "components"), orderBy("createdAt", "desc")),
+        (s) => {
+          S.items = s.docs.map((d) => {
+            const x = d.data();
+            return {
+              id: d.id,
+              ...x,
+              name: x.name || "",
+              code: x.code || "",
+              t: x.createdAt?.toMillis?.() ?? Date.now(),
+            };
+          });
+          draw();
+        },
+        (e) =>
+          toast(
+            e.code == "permission-denied"
+              ? "Cannot read data — deploy the Firestore rules."
+              : e.message,
+          ),
+      );
     </script>
   </body>
 </html>

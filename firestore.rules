@@ -2,6 +2,35 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Assumed data model: components/{id}
+    //   name: string (1-60)         description: string (0-200)
+    //   tags: string (0-100)        author: string (0-40)
+    //   code: string (1-8000)       uid: string (creator's auth uid)
+    //   createdAt: timestamp (server time)
+
+    function isValidComponent(d) {
+      return d.keys().hasOnly(['name', 'description', 'tags', 'author', 'code', 'uid', 'createdAt'])
+        && d.keys().hasAll(['name', 'description', 'tags', 'author', 'code', 'uid', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.description is string && d.description.size() <= 200
+        && d.tags is string && d.tags.size() <= 100
+        && d.author is string && d.author.size() <= 40
+        && d.code is string && d.code.size() > 0 && d.code.size() <= 8000
+        && d.uid == request.auth.uid
+        && d.createdAt == request.time;
+    }
+
+    match /components/{id} {
+      // Public library: anyone can read.
+      allow read: if true;
+      // Signed-in (anonymous is fine) users can publish valid components.
+      allow create: if request.auth != null && isValidComponent(request.resource.data);
+      // Components are immutable; only the creator can delete.
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
