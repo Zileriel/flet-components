@@ -1583,7 +1583,9 @@
         }
         d.querySelector("#x").onclick = () => d.close();
         let down = false;
-        d.onmousedown = (e) => (down = e.target == d);
+        d.onmousedown = (e) => {
+          down = e.target == d;
+        };
         d.onclick = (e) => {
           if (down && e.target == d) d.close();
           down = false;
